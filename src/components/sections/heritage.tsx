@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Section } from "@/components/section";
 import { Kicker } from "@/components/section-heading";
 import { Reveal } from "@/components/reveal";
@@ -18,14 +19,31 @@ export function Heritage() {
     <Section tone="ink" size="loose">
       <div className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         <Reveal>
-          <div>
-            <Kicker onDark index="04">
-              Seit 1925
-            </Kicker>
-            <div className="display mt-5 font-heading text-[clamp(5rem,17vw,12.5rem)] font-medium leading-[0.78] tracking-[-0.03em] text-accent">
-              1925
-            </div>
-          </div>
+          <figure
+            className="relative isolate overflow-hidden rounded-2xl shadow-lg img-ring"
+            style={{ aspectRatio: "4 / 5" }}
+          >
+            <Image
+              src="/showcase/estate-1925.jpg"
+              alt="Gemalte Darstellung des historischen Gut Stellmoor um 1925 im warmen Abendlicht"
+              fill
+              sizes="(max-width: 1024px) 100vw, 45vw"
+              className="object-cover"
+            />
+            <span
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 z-10 h-px bg-accent/40"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-overlay/85 via-overlay/30 to-overlay/5" />
+            <figcaption className="absolute inset-x-0 bottom-0 p-6 sm:p-7">
+              <Kicker onDark index="04">
+                Seit 1925
+              </Kicker>
+              <div className="display nums mt-3 font-heading text-[clamp(4rem,12vw,8rem)] font-medium leading-[0.8] tracking-[-0.03em] text-accent">
+                1925
+              </div>
+            </figcaption>
+          </figure>
         </Reveal>
 
         <div className="max-w-xl">

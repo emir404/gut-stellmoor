@@ -9,8 +9,8 @@ export function FarmBand() {
 
       <div className="absolute inset-0 -z-10">
         <Image
-          src="/showcase/field.jpg"
-          alt="Freilaufende Hühner am Hühnermobil auf der Weide des Gut Stellmoor im Abendlicht"
+          src="/showcase/band-painted.jpg"
+          alt="Gemälde freilaufender Hühner am Hühnermobil auf der weiten Weide des Gut Stellmoor im Abendlicht"
           fill
           sizes="100vw"
           className="object-cover object-center"

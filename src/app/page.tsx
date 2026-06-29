@@ -1,11 +1,12 @@
 import { Section } from "@/components/section";
 import { Button } from "@/components/ui/button";
+import { Plate } from "@/components/ui/plate";
 import { SectionHeading } from "@/components/section-heading";
 import { Reveal } from "@/components/reveal";
 import { Marquee } from "@/components/marquee";
 import { Hero } from "@/components/sections/hero";
 import { Availability } from "@/components/sections/availability";
-import { EggsFeature } from "@/components/sections/eggs-feature";
+import { Huehnermobil } from "@/components/sections/huehnermobil";
 import { SeasonsRail } from "@/components/sections/seasons";
 import { Heritage } from "@/components/sections/heritage";
 import { FarmBand } from "@/components/sections/farm-band";
@@ -18,7 +19,7 @@ export default function HomePage() {
       <Hero />
       <Marquee />
       <Availability />
-      <EggsFeature />
+      <Huehnermobil />
 
       {/* Saisonales — die Signatur: Jahreszeiten-Auswahl im Rhythmus des Jahres */}
       <Section id="saisonales" tone="paper">
@@ -32,6 +33,16 @@ export default function HomePage() {
           <div className="mt-10">
             <SeasonsRail />
           </div>
+        </Reveal>
+        <Reveal delay={200}>
+          <Plate
+            src="/showcase/saison-painted.jpg"
+            alt="Gemaltes Bild von reifem Zuckermais und einem Blumenfeld zum Selberpflücken im Abendlicht"
+            aspect="16 / 9"
+            rounded="2xl"
+            sizes="100vw"
+            className="mt-12"
+          />
         </Reveal>
         <Reveal delay={160}>
           <div className="mt-10">

@@ -136,6 +136,15 @@ The previous Squarespace site is being **replaced, not cloned** — the owner as
     "mood": "warm, trustworthy, regional, sunlit, premium-but-down-to-earth",
     "doNotUse": ["cold or blue color grading", "sterile studio stock", "cartoon or clip-art illustration", "industrial or caged-poultry imagery", "crowded or distressed animals", "neon or oversaturated colors", "heavy Instagram filters", "text or logos baked into images"]
   },
+  "illustration": {
+    "name": "Hofmalerei",
+    "style": "Loose impressionist oil / palette-knife painting — visible brushstrokes and thick paint texture, golden-hour light, painterly and atmospheric; North-German farm motifs (the green Hühnermobil and free-range hens, the historic estate, sweetcorn and cut-flower fields).",
+    "use": "A signature accent layer that sits beside the photography, never replacing it — the 1925 estate (heritage), the full-bleed farm band, the seasonal field, and a painted hen vignette in the Hühnermobil story. Product / egg shots stay photographic so freshness reads as real.",
+    "palette": ["#2F4733", "#E3A23A", "#FAF6EE", "#211E18"],
+    "mood": "warm, rooted, nostalgic, sunlit",
+    "model": "fal-ai/nano-banana-2",
+    "doNotUse": ["text, words, letters or numbers", "logos or watermarks", "photographic realism", "cold or blue color grading", "neon or oversaturated colors", "cartoon or clip-art style"]
+  },
   "voice": {
     "tone": ["warm", "rooted", "confident", "honest", "regional-proud", "quietly premium"],
     "formality": "informal — German \"du\", friendly Hofladen warmth with confident, self-assured phrasing"

@@ -108,3 +108,34 @@ Split-grid **hero** (no scrim; text left, framed plate + floating live chip righ
 - Token/class audit: no stray hex (only the unavoidable `theme-color` meta), no leftover `.eyebrow`/`.img-outline`/`animate-kenburns`.
 - CDP full-page captures (light emulated, reveals forced) at 1440 / 390 / subpages — split hero, white cards, gold signature, graded photos, segmented control (Sommer auto-active), timeline and elevate-on-scroll all verified; mobile stacks cleanly with the hero chip correctly hidden.
 - All routes + raw and `next/image`-optimized images return 200. AA holds (ink/paper ~16:1, muted/paper ~6:1, ink/gold ~7.6:1); gold restricted to fills/rules/dots.
+
+---
+
+# Feature pass — Hühnermobil video, scrollytelling & painterly layer
+
+User-requested: highlight the owner's own video, tell **what he's most proud of** as a scrollytelling section, and add a **painting-style brand identity** via genmedia. Key insight that shaped the build: the homepage video and "most proud of" are the **same story** — the free-range laying hens in the mobile coop (*Hühnermobil*) — so they were merged into one centerpiece (the egg-spec detail stays on `/eier`).
+
+## The video (owner's clip, self-hosted)
+- Source: the homepage clip on Squarespace's "Alexandria" CDN (`alexandriaLibraryId 6662092a27347a5efd19e9d0`, asset `911c6bc6-…`, 9:16, 18.7s, H.264). Caption on the live site: *"Ein Einblick in den Auslauf unserer Legehennen."*
+- The `{variant}` URL isn't directly fetchable, but the HLS master resolves at `…/911c6bc6-…/playlist.m3u8` (AES-128, byte-range segments with no extension). Pulled the 1080×1920 rendition with `ffmpeg -extension_picky 0 -allowed_extensions ALL` (ffmpeg auto-decrypts the AES key).
+- Encoded video-only (site plays muted) → `public/video/huehnermobil.mp4` (libx264, **720×1280**, crf 30, `+faststart`, `yuv420p`, **4.6 MB**) + real first-frame poster `public/video/huehnermobil-poster.jpg`. A VP9 webm came out larger than the H.264, so it was dropped (mp4 only).
+
+## Scrollytelling centerpiece (`<Huehnermobil>`, replaces `<EggsFeature>`)
+- Same homepage slot, **Kicker `Nº 02`**, `tone="surface"` — page rhythm/numbering preserved. A **painted hen study** (`huehnermobil-art.jpg`) is **pinned** (`lg:sticky lg:top-24`, centered in a `h-[calc(100dvh-7rem)]` flex wrapper) while four chapters scroll past it; the active chapter stays bright, the rest dim/blur; a caption overlay (FarmBand scrim recipe) tracks the active chapter. Mobile: no sticky, media on top, chapters stacked bright.
+- **The owner's clip leads the hero** (`<Hero>` media column, replacing the eggs `Plate`; 9:16, height-clamped, the rotating `Seal` kept) — so the page shows the video once, in its most prominent spot, with the painted story below. `FarmVideo` is unchanged; it's now imported by the hero instead of the scrolly.
+- New files: `sections/huehnermobil.tsx` (server), `sections/huehnermobil-scrolly.tsx` (client orchestrator), `ui/farm-video.tsx` (the single way video enters the site — Plate's frame recipe + muted autoplay gated by `prefers-reduced-motion`, accessible play/pause, caption slot), `use-active-step.ts` (re-firing IntersectionObserver over a centered band `rootMargin: -45% 0 -45%`, `Math.min(live)` for a monotonic active step; `enabled=false` on SSR/reduced-motion so all chapters render bright).
+- **Sticky discipline:** nothing in the sticky subtree is wrapped in `<Reveal>` (its `will-change`/`transform` would create a containing block and break `position: sticky`); `Reveal` is used only on the heading and the `/eier` CTA. Chapters are not `Reveal`-wrapped — the active-step dim *is* their motion.
+
+## Painterly brand layer — "Hofmalerei" (genmedia)
+- Documented as a new `illustration` block in the wiki tokens. Model **`fal-ai/nano-banana-2`** (no `negative_prompt` field → palette + avoid-terms folded into the prompt). Shared spine: *"Loose impressionist oil painting with visible brushstrokes and palette-knife texture, golden-hour light."* Shared lock: palette = estate green `#2F4733` · yolk gold `#E3A23A` · eggshell cream `#FAF6EE` · near-black `#211E18`; *"No text/words/letters/numbers/logos/watermark. Avoid photographic realism, cold/blue grading, neon/oversaturated colors, cartoon/clip-art."*
+- Four images (genmedia returns `result.images[0].url`; `--download` doesn't write, so each was curled into `public/showcase/`). All passed the on-brand gate first try (loose oil, locked palette, no text):
+  1. `estate-1925.jpg` (3:4) — historic 1925 estate (Gutshof) at golden hour, flower & veg beds → **Heritage** (composed plate: painting + gold `1925` overlaid via the overlay scrim).
+  2. `band-painted.jpg` (16:9) — green Hühnermobil + free-range hens on a wide sunlit meadow → **FarmBand** (replaced `field.jpg`).
+  3. `saison-painted.jpg` (3:2) — sweetcorn rows + self-pick flower field at dusk → **Saisonales** (framed Plate by the SeasonsRail).
+  4. `huehnermobil-art.jpg` (4:5) — intimate study of one hen in sunlit grass by the coop → **pinned** in the **Hühnermobil** scrollytelling section (the clip moved to the hero).
+- Photography kept for products (`hero.jpg`, `eggs.jpg`) so freshness still reads as real; the painterly set is a signature accent, not a replacement. Note: `imagery.doNotUse` still forbids cartoon/clip-art in *photos* — the `illustration` layer is deliberate fine-art oil, a distinct medium, and likewise forbids cartoon/clip-art.
+
+## QA
+- `bun run build` clean — all 10 routes static, TypeScript passes. `tsc --noEmit` clean. ESLint adds **no new** findings (the 7 errors are the pre-existing `set-state-in-effect` pattern in `reveal.tsx`/`current-season.tsx`).
+- SSR check (served build): the single `<video>` renders in the **hero** (before the `#huehnermobil` section); all 4 chapters render with `data-active="true"` (bright by default → correct no-JS/reduced-motion fallback); `<video>` has **no `autoplay`** attr (muted/loop/playsInline/poster, programmatic play); `lg:sticky` present; all 6 new assets (`/video/*`, 4 paintings) return 200.
+- Not verified visually (no local headless browser): the live scroll pinning / active-dim / autoplay interaction — check with `bun dev`.

@@ -1,6 +1,6 @@
 import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
-import { Plate } from "@/components/ui/plate";
+import { FarmVideo } from "@/components/ui/farm-video";
 import { Seal } from "@/components/seal";
 import { SITE } from "@/lib/site";
 
@@ -82,22 +82,21 @@ export function Hero() {
             </ul>
           </div>
 
-          {/* Image column with the rotating seal */}
+          {/* Media column — the owner's Hühnermobil clip, with the rotating seal */}
           <div
-            className="relative animate-rise"
+            className="relative flex animate-rise justify-center lg:justify-end"
             style={{ "--rise-delay": "200ms" } as React.CSSProperties}
           >
-            <Plate
-              src="/showcase/hero.jpg"
-              alt="Frische Freiland-Eier in einer Holzschale, dahinter Weide und Hühnermobil auf dem Gut Stellmoor"
-              aspect="4 / 5"
-              rounded="2xl"
-              priority
-              animate
-              sizes="(max-width: 1024px) 100vw, 44vw"
-            />
-            <div className="absolute -bottom-8 -left-8 hidden h-32 w-32 rounded-full bg-background p-2 shadow-lg lg:block">
-              <Seal className="h-full w-full" />
+            <div className="relative">
+              <FarmVideo
+                src="/video/huehnermobil.mp4"
+                poster="/video/huehnermobil-poster.jpg"
+                alt="Freilaufende Legehennen am Hühnermobil auf der Weide des Gut Stellmoor"
+                className="h-[clamp(22rem,58vw,32rem)] w-auto max-w-full"
+              />
+              <div className="absolute -bottom-7 -left-7 hidden h-28 w-28 rounded-full bg-background p-2 shadow-lg lg:block">
+                <Seal className="h-full w-full" />
+              </div>
             </div>
           </div>
         </div>
